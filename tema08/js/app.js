@@ -1,5 +1,5 @@
 /*
-  Tarea 8 · DWEC · [Tu nombre y apellidos]
+  Tarea 8 · DWEC · David Iglesias Borland
   Formulario de inscripción.
 
   Cómo usar esta plantilla:
@@ -31,10 +31,16 @@ function mostrarError(campo, mensaje) {
 }
 
 function quitarError(campo) {
-  // TODO: lo contrario de mostrarError(): quita "is-invalid" al campo, vacía su .invalid-feedback
-  //       y quítale "d-block".
-  //       Ojo con los radio: el error es de todo el grupo. Si campo.type es "radio", quita "is-invalid"
-  //       a todos los de su grupo: form.querySelectorAll(`[name="${campo.name}"]`).
+  if (campo.type === "radio") {
+    form.querySelectorAll(`[name="${campo.name}"]`).forEach(radio => {
+      radio.classList.remove("is-invalid");
+    });
+  } else {
+    campo.classList.remove("is-invalid");
+  }
+  const aviso = campo.closest(".mb-3").querySelector(".invalid-feedback");
+  aviso.textContent = "";
+  aviso.classList.remove("d-block");
 }
 
 
@@ -44,11 +50,19 @@ function quitarError(campo) {
 
 // El texto de cada campo obligatorio cuando está vacío. La clave es el name (o el id, si no tiene name)
 const OBLIGATORIOS = {
-  nombre: "Escribe tu nombre y apellidos."
+  nombre: "Escribe tu nombre y apellidos.",
+  email: "Escribe tu correo.",
+  email2: "Escribe de nuevo tu correo.",
+  nacimiento: "Indica tu fecha de nacimiento.",
+  modalidad: "Selecciona una modalidad.",
+  taller: "Selecciona un taller.",
+  condiciones: "Acepta las condiciones."
+
   // TODO: email, email2, nacimiento, modalidad, taller y condiciones
 };
 
 function mensajeDe(campo) {
+  switch (campo.validity)
   // TODO: mira campo.validity y devuelve el texto que toque:
   //       · valueMissing → OBLIGATORIOS[campo.name || campo.id]
   //       · typeMismatch → el de un correo mal escrito
