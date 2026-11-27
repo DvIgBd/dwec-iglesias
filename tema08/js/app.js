@@ -147,6 +147,31 @@ const contador = document.querySelector("#contador");
 comentarios.addEventListener("input", () => {
   comentarios.textContent = comentarios.value.length;
 });
+
+const nivel = document.querySelector("#nivel");
+const valorNivel = document.querySelector("#valorNivel");
+
+nivel.addEventListener("input", () => {
+  valorNivel.textContent = nivel.value;
+});
+
+form.querySelectorAll("input, select, textarea").forEach(campo => {
+  campo.addEventListener("input", () => {
+    if (campo.checkValidity()) {
+      quitarError(campo);
+    }
+  });
+});
+
+
+form.addEventListener("reset", () => {
+  form.querySelectorAll("input, select, textarea").forEach(campo => {
+    quitarError(campo);
+  });
+  email2.setCustomValidity("");
+  contador.textContent = 0;
+  valorNivel.textContent = 5;
+})
 // ============================================================
 // Ejercicio 6 · Resumen con FormData
 // ============================================================
