@@ -3,32 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Cambia [Tu nombre] por tu nombre -->
   <title>Inscripción · David Iglesias Borland</title>
 
-  <!-- CSS de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Iconos de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- Tu JavaScript. Con defer, espera a que se lea todo el HTML antes de ejecutarse: no lo quites -->
   <script src="js/app.js" defer></script>
 </head>
 <body>
-
-  <!--
-    PLANTILLA DE LA TAREA 8
-    · Esta vez el formulario lo maquetas tú: aquí solo tienes el primer campo, «nombre», como modelo.
-    · Todos los campos siguen el mismo esquema:
-        <div class="mb-3">                                  ← un div por campo
-          <label for="ID" class="form-label">…</label>      ← for = el id del campo
-          <input … id="ID" name="NOMBRE" class="form-control">
-          <div class="invalid-feedback"></div>              ← aquí escribirá app.js el error
-        </div>
-    · Los id que usa el JavaScript están en el enunciado: respétalos.
-    · Todo lo que va entre [corchetes] es un hueco: sustitúyelo por lo tuyo.
-  -->
-
-  <!-- NAVBAR con tu nombre -->
   <nav class="navbar bg-primary" data-bs-theme="dark">
     <div class="container">
       <span class="navbar-brand"><i class="bi bi-person-circle"></i> David Iglesias Borland</span>
@@ -36,7 +17,6 @@
     </div>
   </nav>
 
-  <!-- CABECERA -->
   <header class="bg-body-tertiary border-bottom py-4 mb-4">
     <div class="container">
       <h1 class="h2 mb-1">Jornadas de Desarrollo Web 2026</h1>
@@ -52,11 +32,9 @@
         <section class="card shadow-sm">
           <div class="card-body">
             <form id="inscripcion" action="recibido.html" method="get">
-
+              <!-- Fieldset 1: datos personales -->
               <fieldset class="mb-4">
                 <legend class="fs-5 border-bottom pb-1">Tus datos</legend>
-
-                <!-- EL MODELO: un campo completo, con sus atributos de validación (ejercicio 2) -->
                 <div class="mb-3">
                   <label for="nombre" class="form-label">Nombre y apellidos *</label>
                   <input type="text" id="nombre" name="nombre" class="form-control" autocomplete="name"
@@ -64,36 +42,107 @@
                          title="Solo letras, espacios y guiones.">
                   <div class="invalid-feedback"></div>
                 </div>
-
-                <!-- TODO: correo (email), «Repite el correo» (email2, SIN name), teléfono (telefono)
-                           y fecha de nacimiento (nacimiento). Dos por fila con la rejilla de Bootstrap. -->
-
+                <div class="row">
+                  <div class="mb-3 col-md-6">
+                    <label for="email" class="form-label">Correo electrónico *</label>
+                    <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="mb-3 col-md-6">
+                    <label for="email2" class="form-label">Repite el correo *</label>
+                    <input type="email" id="email2" class="form-control" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="mb-3 col-md-6">
+                    <label for="telefono" class="form-label">Teléfono (opcional)</label>
+                    <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel" pattern="[0-9]{9}" title="Nueve cifras sin espacios">
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="mb-3 col-md-6">
+                    <label for="nacimiento" class="form-label">Fecha de nacimiento *</label>
+                    <input type="date" id="nacimiento" name="nacimiento" class="form-control" min="1940-01-01" max="2010-12-31" title="Entre el 1 de enero de 1940 y el 31 de diciembre de 2010" autocomplete="bday" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                </div>
               </fieldset>
-
-              <!-- TODO: un segundo <fieldset> «Tu inscripción» con la modalidad (select), el taller (tres radio
-                         con el mismo name), el nivel de JavaScript (range con su <output>), los comentarios
-                         (textarea con su contador) y la casilla de las condiciones. -->
-
-              <!-- TODO: los botones «Enviar inscripción» (submit) y «Borrar» (reset). -->
-
+              <!-- Fieldset 2: la inscripción -->
+              <fieldset class="mb-4">
+                <legend class="fs-5 border-bottom pb-1">Tu inscripción</legend>
+                <div class="mb-3">
+                  <label for="modalidad" class="form-label">Modalidad *</label>
+                  <select name="modalidad" id="modalidad" class="form-select" required>
+                    <option value="">Elige una modalidad</option>
+                    <option value="presencial">Presencial</option>
+                    <option value="online">Online</option>
+                  </select>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                  <p class="form-label mb-1">Taller de la tarde *</p>
+                  <div class="form-check">
+                    <input type="radio" class="form-check-input" name="taller" id="tallerHtml" value="html" required>
+                    <label for="tallerHtml" class="form-check-label">HTML accesible</label>
+                  </div>
+                  <div class="form-check">
+                    <input type="radio" class="form-check-input" name="taller" id="tallerJavaScript" value="javascript" required>
+                    <label for="tallerJavaScript" class="form-check-label">JavaScript moderno</label>
+                  </div>
+                  <div class="form-check">
+                    <input type="radio" class="form-check-input" name="taller" id="tallerBootstrap" value="bootstrap" required>
+                    <label for="tallerBootstrap" class="form-check-label">Bootstrap a fondo</label>
+                  </div>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="nivel" class="form-label">Tu nivel de JavaScript: <output id="valorNivel">5</output> de 10</label>
+                  <input type="range" min="1" max="10" value="5" class="form-range" id="nivel" name="nivel">
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="comentarios" class="form-label">¿Algo que necesitemos saber?</label>
+                  <textarea name="comentarios" id="comentarios" rows="3" maxlength="200" title="Como máximo 200 caracteres" class="form-control"></textarea>
+                  <div class="form-text"><span id="contador">0</span> de 200 caracteres</div>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="condiciones" id="condiciones" value="si" required>
+                    <label for="condiciones" class="form-check-label">Acepto las condiciones *</label>
+                  </div>
+                  <div class="invalid-feedback"></div>
+                </div>
+              </fieldset>
+              <!-- Botones: submit envía el formulario, reset lo vacía -->
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Enviar inscripción</button>
+                <button type="reset" class="btn btn-outline-secondary">Borrar</button>
+              </div>
             </form>
           </div>
         </section>
       </div>
 
-      <!-- TODO (ejercicio 6): una tarjeta «Resumen antes de enviar» con el botón #verResumen,
-                                el párrafo #avisoResumen y la lista #resumen. -->
-
+      <!-- RESUMEN ANTES DE ENVIAR (ejercicio 6): lo rellena app.js con FormData -->
+      <div class="col-12 col-lg-5">
+        <section class="card shadow-sm">
+          <div class="card-header">Resumen antes de enviar</div>
+          <div class="card-body">
+            <p class="small">Lo que el formulario enviaría ahora mismo, sacado con <code>new FormData(form)</code>.</p>
+            <button type="button" id="verResumen" class="btn btn-outline-primary btn-sm">Ver resumen</button>
+            <p id="avisoResumen" class="small mt-3"></p>
+            <ul id="resumen" class="list-group"></ul>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
-
   <footer class="bg-body-tertiary border-top py-3">
     <div class="container small text-body-secondary">
       David Iglesias Borland · DWEC 26/27 · Tarea 8 · Las capturas, la reflexión y las fuentes están en el README.
     </div>
   </footer>
-
-  <!-- JS de Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
