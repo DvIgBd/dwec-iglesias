@@ -175,8 +175,32 @@ form.addEventListener("reset", () => {
 // Ejercicio 6 · Resumen con FormData
 // ============================================================
 
-// TODO: con el evento "click" de #verResumen:
-//       · const datos = new FormData(form);
-//       · recórrelo con for (const [campo, valor] of datos) y pinta un <li class="list-group-item"> por par
-//         en #resumen (createElement y textContent; si el valor está vacío, «(vacío)»);
-//       · escribe en #avisoResumen cuántos datos hay y por qué falta «Repite el correo».
+const verResumen = document.querySelector("#verResumen");
+const avisoResumen = document.querySelector("#avisoResumen");
+const resumen = document.querySelector("#resumen");
+
+verResumen.addEventListener("click", () => {
+  const datos = new FormData(form);
+  
+  resumen.textContent = "";
+  
+  let total = 0;
+
+  for (const [campo, valor] of datos) {
+    const item = document.createElement("li");
+    item.className = "list-group-item d-flex justify-content-between";
+
+    const nombre = document.createElement("strong");
+    nombre.textContent = campo;
+    
+    const texto = document.createElement("span");
+    texto.textContent = valor === "" ? "(vacío)" : valor;
+
+    item.append(nombre, texto);
+    resumen.append(item);
+    total++;
+  }
+
+  avisoResumen.textContent = `${total} datos. «Repite el correo» no sale porque no tiene name; ` + "el taller y las condiciones solo salen si están marcados.";
+  console.log("Resumen con FormData:", total, "datos");
+});
