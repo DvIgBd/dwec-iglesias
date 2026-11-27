@@ -62,13 +62,22 @@ const OBLIGATORIOS = {
 };
 
 function mensajeDe(campo) {
-  switch (campo.validity)
-  // TODO: mira campo.validity y devuelve el texto que toque:
-  //       · valueMissing → OBLIGATORIOS[campo.name || campo.id]
-  //       · typeMismatch → el de un correo mal escrito
-  //       · tooShort → «Escribe al menos N caracteres.» (campo.minLength)
-  //       · patternMismatch, rangeUnderflow o rangeOverflow → campo.title
-  //       · customError → campo.validationMessage (el de setCustomValidity)
+  if (campo.validity.valueMissing) {
+    return OBLIGATORIOS[campo.name || campo.id];
+  }
+  if (campo.validity.typeMismatch) {
+    return "Escribe un correo válido: nombre@dominio.es.";
+  }
+  if (campo.validity.tooShort) {
+    return `Escribe al menos ${campo.minLength} caracteres.`;
+  }
+  if (campo.validity.patternMismatch) {
+    return campo.title;
+  }
+  if (campo.validity.valueMissing) {
+    return campo.validationMessage;
+  }
+  return "Revisa este campo.";
 }
 
 
