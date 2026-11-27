@@ -88,7 +88,8 @@ function mensajeDe(campo) {
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  
+  console.log("Submit: compruebo los campos");
+
   comprobarCorreos();
 
   const campos = e.target.querySelectorAll("input, select, textarea");
@@ -99,6 +100,7 @@ form.addEventListener("submit", (e) => {
       quitarError(campo);
     } else {
       mostrarError(campo, mensajeDe(campo));
+      console.log(`Error en ${campo.name || campo.id}: ${mensajeDe(campo)}`);
       if (primerFallo === null) {
         primerFallo = campo;
       }
@@ -106,10 +108,12 @@ form.addEventListener("submit", (e) => {
   });
 
   if (primerFallo !== null) {
+    console.log("Hay errores: no se envía");
     primerFallo.focus();
     return;
   }
 
+  console.log("Todo correcto: se envía por GET a recibido.html");
   e.target.submit();
 });
 
@@ -124,6 +128,7 @@ const email2 = document.querySelector("#email2");
 function comprobarCorreos() {
   if (email2.value !== "" && email2.value !== email.value) {
     email2.setCustomValidity("Los dos correos no coinciden.");
+    console.log("Los correos no coinciden");
   } else {
     email2.setCustomValidity("");
   }
@@ -136,7 +141,7 @@ const revisarCorreos = () => {
   } else if (email2.validity.customError) {
     mostrarError(email2, mensajeDe(email2));
   }
-}
+};
 
 email.addEventListener("input", revisarCorreos);
 email2.addEventListener("input", revisarCorreos);
@@ -145,7 +150,8 @@ const comentarios = document.querySelector("#comentarios");
 const contador = document.querySelector("#contador");
 
 comentarios.addEventListener("input", () => {
-  comentarios.textContent = comentarios.value.length;
+  contador.textContent = comentarios.value.length;
+  console.log("Caracteres:", comentarios.value.length);
 });
 
 const nivel = document.querySelector("#nivel");
@@ -153,12 +159,14 @@ const valorNivel = document.querySelector("#valorNivel");
 
 nivel.addEventListener("input", () => {
   valorNivel.textContent = nivel.value;
+  console.log("Nivel:", nivel.value);
 });
 
 form.querySelectorAll("input, select, textarea").forEach(campo => {
   campo.addEventListener("input", () => {
     if (campo.checkValidity()) {
       quitarError(campo);
+      console.log(`Corregido: ${campo.name || campo.id}`);
     }
   });
 });
@@ -171,7 +179,9 @@ form.addEventListener("reset", () => {
   email2.setCustomValidity("");
   contador.textContent = 0;
   valorNivel.textContent = 5;
-})
+  console.log("Formulario borrado");
+});
+
 // ============================================================
 // Ejercicio 6 · Resumen con FormData
 // ============================================================
