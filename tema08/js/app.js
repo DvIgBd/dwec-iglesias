@@ -1,15 +1,6 @@
 /*
   Tarea 8 · DWEC · David Iglesias Borland
   Formulario de inscripción.
-
-  Cómo usar esta plantilla:
-  · Escribe tu código donde pone TODO y, cuando termines, borra el TODO.
-  · Los ejercicios 1 a 3 son HTML: el formulario se valida y se envía solo, sin JavaScript.
-  · Desde el ejercicio 4, la validación la haces tú: añade novalidate al <form>.
-  · Los errores se escriben debajo de cada campo con mostrarError(); nada de alert().
-  · Como en el tema 7: flechas en los callbacks. Dentro de ellos, this NO es el formulario:
-    usa e.target o la constante form.
-  · let y const, nunca var. Compara siempre con ===. Comillas rectas.
 */
 
 console.log("app.js cargado");
@@ -22,7 +13,6 @@ const form = document.querySelector("#inscripcion");
 // Cada campo está en un <div class="mb-3"> con su <div class="invalid-feedback">
 // ============================================================
 
-// Ya está hecha: es el modelo
 function mostrarError(campo, mensaje) {
   campo.classList.add("is-invalid");                         // borde rojo de Bootstrap
   const aviso = campo.closest(".mb-3").querySelector(".invalid-feedback");
@@ -58,7 +48,6 @@ const OBLIGATORIOS = {
   taller: "Selecciona un taller.",
   condiciones: "Acepta las condiciones."
 
-  // TODO: email, email2, nacimiento, modalidad, taller y condiciones
 };
 
 function mensajeDe(campo) {
@@ -164,7 +153,7 @@ nivel.addEventListener("input", () => {
 
 form.querySelectorAll("input, select, textarea").forEach(campo => {
   campo.addEventListener("input", () => {
-    if (campo.checkValidity()) {
+    if (campo.checkValidity() && campo.classList.contains("is-invalid")) {   // solo si tenía error
       quitarError(campo);
       console.log(`Corregido: ${campo.name || campo.id}`);
     }

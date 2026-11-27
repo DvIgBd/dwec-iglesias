@@ -32,7 +32,10 @@ for (const [campo, valor] of parametros) {
   tbody.append(tr);
 }
 
+console.log("Datos recibidos:", parametros.size);
+
 if (parametros.size === 0) {
+  console.log("No ha llegado ningún dato");
   const tr = document.createElement("tr");
   const td = document.createElement("td");
 
