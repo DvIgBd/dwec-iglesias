@@ -156,7 +156,20 @@ function anotar3(e, fase) {
   console.log(`Ejercicio 3 · ${li.textContent}`);
 }
 
-
+document.querySelectorAll("#exterior, #medio, #interior").forEach((caja) => {
+  caja.addEventListener("click", (e) => {
+    if (document.querySelector("#verCaptura").checked) {
+      anotar3(e, "captura");
+    }
+  }, true);
+  caja.addEventListener("click", (e) => {
+    anotar3(e, "burbujeo");
+    if (document.querySelector("#pararEnMedio").checked && e.currentTarget.id === "medio") {
+      e.stopPropagation();
+      registro3.lastElementChild.append(" → stopPropagation()");
+    }
+  });
+});
 // TODO: a cada caja (#exterior, #medio, #interior: querySelectorAll y forEach) engánchale DOS manejadores de click:
 //       · uno en la fase de captura (true como tercer parámetro) que, si #verCaptura está marcada (checked),
 //         llame a anotar3(e, "captura");
