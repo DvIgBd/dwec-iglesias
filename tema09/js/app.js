@@ -192,6 +192,22 @@ function actualizarTotal() {
   document.querySelector("#totalIdeas").textContent = `${hechas} de ${ideas.children.length}`;
 }
 
+// Función desarrollada para acelerar el proceso de creado de elementos.
+function crearSelector(selector, cantidad, ...clases) {
+  const elementos = [];
+  for (let i = 0; i < cantidad; i++) {
+    const elemento = document.createElement(selector);
+    elemento.classList.add(...clases);
+    elementos.push(elemento);
+  }
+
+  return elementos;
+}
+
+for (const elemento of crearSelector("li", 1, "list-group-item", "d-flex", "align-items-center", "gap-2")) {
+  
+}
+
 // TODO: crea un <li> como los del HTML (copia sus clases) con un <span class="flex-grow-1"> para el texto y un
 //       <button type="button" class="btn-close" aria-label="Borrar">, y añádelo a #ideas.
 //       Ojo: sin addEventListener. De los clics ya se encarga la lista.
