@@ -308,7 +308,15 @@ document.querySelector("#comprobador").addEventListener("input", e => {
 //       · si el valor (trim) está vacío, quita "is-valid" e "is-invalid" y no sigas;
 //       · si no, compruébalo con test() y pon "is-valid" o "is-invalid" (classList.toggle con segundo parámetro).
 document.querySelector("#ocultar").addEventListener("click", e => {
+  const texto = document.querySelector("#texto5").value;
+  const patron = /[6789][0-9]{8}/g;
 
+  const encontrados = texto.match(patron);
+  const total = encontrados === null ? 0 : encontrados.length;
+
+  document.querySelector("#resultado5").textContent = texto.replace(patron, "*********");
+  document.querySelector("#aviso5").textContent = `Teléfonos ocultados: ${total}.`;
+  console.log(`Ejercicio 5 · teléfonos encontrados: ${total}`, encontrados);
 });
 // TODO: clic en #ocultar, con la expresión /[6789][0-9]{8}/g (la g: todas las coincidencias, no solo la primera):
 //       · match() sobre el texto de #texto5 para contar los teléfonos (ojo: devuelve null si no hay ninguno);
@@ -329,6 +337,7 @@ const nombre6 = document.querySelector("#nombre6");
 function guardarCookie(nombre, valor) {
   document.cookie = `${nombre}=${encodeURIComponent(valor)}; max-age=${TREINTA_DIAS}; path=/; SameSite=Lax`;
 }
+
 
 // TODO: devuelve el valor de la cookie con ese nombre, decodificado con decodeURIComponent(), o null si no está.
 //       document.cookie es un texto: "tema=oscuro; nombre=Luc%C3%ADa". Trocéalo con split("; ") y busca con
