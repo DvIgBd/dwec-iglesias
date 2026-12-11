@@ -244,7 +244,22 @@ idea.addEventListener("input", e => {
 //       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
 //       e.target.reset() y llama a actualizarTotal().
 //       Y al escribir en #idea (evento input), quítale "is-invalid".
+idea.addEventListener("click", e => {
+  const li = e.target.closest("li");
 
+  if (li === null) {
+    return;
+  }
+
+  if (e.target.classList.contains("btn-close")) {
+    li.remove();
+  } else {
+    li.classList.toggle("text-decoration-line-through");
+    li.classList.toggle("text-body-secondary");
+  }
+
+  actualizarTotal();
+});
 // TODO: la delegación. UN solo manejador de click en #ideas, no uno en cada <li>:
 //       · const li = e.target.closest("li"); si es null, no hagas nada;
 //       · si lo pulsado (e.target) tiene la clase "btn-close", borra el li con remove();
