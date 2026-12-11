@@ -276,7 +276,11 @@ actualizarTotal();
 
 // ^ y $: la expresión tiene que cubrir el texto entero, no solo un trozo
 const REGLAS = {
-  dni: /^[0-9]{8}[A-Z]$/i                                     // ya está hecha: es el modelo
+  dni: /^[0-9]{8}[A-Z]$/i,                                     // ya está hecha: es el modelo
+  cp: /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/,
+  telefono: /^[6789][0-9]{8}$/,
+  matricula: /^[0-9]{4} ?[BCDFGHJKLMNPRSTVWXYZ]{3}$/i,
+  correo: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i
   // TODO: cp: cinco cifras y, al principio, una provincia de 01 a 52. Pista: tres posibilidades
   //       entre paréntesis y separadas por | : 0 y una cifra de 1 a 9, de 1 a 4 y cualquier cifra, 5 y de 0 a 2.
   // TODO: telefono: nueve cifras; la primera, 6, 7, 8 o 9.
