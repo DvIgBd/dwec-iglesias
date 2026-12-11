@@ -217,7 +217,7 @@ function crearIdea(texto) {
   button.type = "button";
   button.setAttribute("aria-label", "Borrar");
 
-  li.append(span, boton);
+  li.append(span, button);
   ideas.append(li);
 }
 
@@ -244,7 +244,7 @@ idea.addEventListener("input", e => {
 //       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
 //       e.target.reset() y llama a actualizarTotal().
 //       Y al escribir en #idea (evento input), quítale "is-invalid".
-idea.addEventListener("click", e => {
+ideas.addEventListener("click", e => {
   const li = e.target.closest("li");
 
   if (li === null) {
@@ -307,7 +307,9 @@ document.querySelector("#comprobador").addEventListener("input", e => {
 //       · escribe la expresión en #patron con String();
 //       · si el valor (trim) está vacío, quita "is-valid" e "is-invalid" y no sigas;
 //       · si no, compruébalo con test() y pon "is-valid" o "is-invalid" (classList.toggle con segundo parámetro).
+document.querySelector("#ocultar").addEventListener("click", e => {
 
+});
 // TODO: clic en #ocultar, con la expresión /[6789][0-9]{8}/g (la g: todas las coincidencias, no solo la primera):
 //       · match() sobre el texto de #texto5 para contar los teléfonos (ojo: devuelve null si no hay ninguno);
 //       · replace() para cambiarlos por "*********" y escribir el resultado en #resultado5;
