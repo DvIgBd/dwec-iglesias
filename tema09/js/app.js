@@ -204,16 +204,23 @@ function crearSelector(selector, cantidad, ...clases) {
   return elementos;
 }
 
-for (const elemento of crearSelector("li", 1, "list-group-item", "d-flex", "align-items-center", "gap-2")) {
-  
-}
-
 // TODO: crea un <li> como los del HTML (copia sus clases) con un <span class="flex-grow-1"> para el texto y un
 //       <button type="button" class="btn-close" aria-label="Borrar">, y añádelo a #ideas.
 //       Ojo: sin addEventListener. De los clics ya se encarga la lista.
 function crearIdea(texto) {
+  const li = crearSelector("li", 1, "list-group-item", "d-flex", "align-items-center", "gap-2")[0];
 
+  const span = crearSelector("span", 1, "flex-grow-1")[0];
+  span.textContent = texto;
+
+  const button = crearSelector("button", 1, "btn-close")[0];
+  button.type = "button";
+  button.setAttribute("aria-label", "Borrar");
+
+  li.append(span, boton);
+  ideas.append(li);
 }
+
 
 // TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
 //       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
