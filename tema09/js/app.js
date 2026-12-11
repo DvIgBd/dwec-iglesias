@@ -339,17 +339,19 @@ function guardarCookie(nombre, valor) {
 }
 
 
-// TODO: devuelve el valor de la cookie con ese nombre, decodificado con decodeURIComponent(), o null si no está.
-//       document.cookie es un texto: "tema=oscuro; nombre=Luc%C3%ADa". Trocéalo con split("; ") y busca con
-//       find() el trozo que empieza (startsWith) por `${nombre}=`. El valor es todo lo que va detrás de ese "=":
-//       no uses split("="), que se pierde lo que haya detrás de un segundo "=".
 function leerCookie(nombre) {
+  const trozo = document.cookie.split("; ").find((c) => c.startsWith(`${nombre}=`));
 
+  if (trozo === undefined) {
+    return null;
+  }
+
+  return decodeURIComponent(trozo.slice(nombre.length + 1));
 }
 
-// TODO: vuelve a escribir la cookie vacía, con max-age=0 y el mismo path=/.
 function borrarCookie(nombre) {
-
+  document.cookie = `${nombre}=; max-age=0; path=/; SameSite=Lax`;
+  console.log(`Ejercicio 6 · cookie borrada: ${nombre}`);
 }
 
 // Ya está hecha: pone toda la página en tema claro u oscuro (el atributo data-bs-theme de Bootstrap)
