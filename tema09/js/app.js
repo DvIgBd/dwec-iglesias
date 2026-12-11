@@ -221,7 +221,25 @@ function crearIdea(texto) {
   ideas.append(li);
 }
 
+document.querySelector("#formIdea").addEventListener("submit", e => {
+  e.preventDefault();
 
+  if (idea.value.trim() === "") {
+    idea.classList.add("is-invalid");
+    console.log("Ejercicio 4: idea vacía.");
+    return;
+  }
+
+  idea.classList.remove("is-invalid");
+  crearIdea(idea.value.trim());
+  e.target.reset();
+  actualizarTotal();
+  console.log("Ejercicio 4: idea añadida.");
+});
+
+idea.addEventListener("input", e => {
+  idea.classList.remove("is-invalid");
+});
 // TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
 //       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
 //       e.target.reset() y llama a actualizarTotal().
