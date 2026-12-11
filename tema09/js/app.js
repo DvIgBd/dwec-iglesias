@@ -289,6 +289,19 @@ const REGLAS = {
   //       Constrúyela por partes y pruébala en regex101.com antes de ponerla aquí.
 };
 
+document.querySelector("#comprobador").addEventListener("input", e => {
+  const regla = REGLAS[e.target.id];
+  const valor = e.target.value.trim();
+
+  document.querySelector("#patron").textContent = String(regla);
+  if (valor === "") {
+    e.target.classList.remove("is-valid", "is-invalid");
+    return;
+  }
+
+  e.target.classList.toggle("is-valid", regla.test(valor));
+  e.target.classList.toggle("is-invalid", !regla.test(valor));
+});
 // TODO: delegación otra vez. UN solo manejador del evento input en #comprobador (el input de los campos sube):
 //       · el campo es e.target y su expresión, REGLAS[e.target.id];
 //       · escribe la expresión en #patron con String();
