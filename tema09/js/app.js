@@ -365,9 +365,41 @@ function aplicarTema(tema) {
 //       · escribe en #saludo «Hola, Lucía. Tu tema es el oscuro.» o «No hay preferencias guardadas.»;
 //       · enseña en #verCookies lo que hay en document.cookie, o «(vacío)».
 function mostrarPreferencias() {
+  const nombre = leerCookie("nombre");
+  let tema = leerCookie("tema");
+  if (tema === null) {
+    tema = "claro";
+  }
 
+  aplicarTema(tema);
+  document.querySelector(tema === "oscuro" ? "#temaOscuro" : "#temaClaro").checked = true;
+
+  nombre6.value = nombre === null ? "" : nombre;
+
+  document.querySelector("#saludo").textContent = nombre === null
+    ? "No hay preferencias guardadas." : `Hola, ${nombre}. Tu tema es el ${tema}.`;
+
+  document.querySelector("#verCookies").textContent = document.cookie === "" ? "(vacío)" : document.cookie;
+  console.log(`Ejercicio 6 · cookies: ${document.cookie || "(vacío)"}`);
 }
 
+formPrefs.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const nombre = nombre6.value.trim();
+  if (nombre === "") {
+    nombre6.classList.add("is-invalid");
+    console.log("Ejercicio 6 · nombre vacío: no se guarda nada");
+    return;
+  }
+
+  nombre6.classList.remove("is-invalid");
+  const tema = document.querySelector("[name='tema']:checked").value;
+
+  guardarCookie("nombre", nombre);
+  guardarCookie("tema", tema);
+  mostrarPreferencias();
+});
 // TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
 //       Si no, guarda las cookies "nombre" y "tema" (el valor del radio marcado: [name='tema']:checked)
 //       y llama a mostrarPreferencias().
